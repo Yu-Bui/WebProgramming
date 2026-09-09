@@ -1,0 +1,201 @@
+/* ============================================
+   COLOR PALETTE
+   ============================================
+   Primary Color (Dark Blue):        #1A2B4C
+   Secondary Color (Teal):           #2E86AB
+   Accent Color (Mustard Yellow):    #F5B041
+   Background Color (Off-white):     #F8F9FA
+   Text Color (Dark Gray):           #333333
+   Card Background (White):          #FFFFFF
+   ============================================ */
+
+/* ============================================
+   RESET STYLES - Removes the default browser spacing
+   ============================================ */
+* {
+    margin: 0;           /* Removes default margins */
+    padding: 0;          /* Removes default padding */
+    box-sizing: border-box; /* Makes width/height include padding & borders */
+}
+
+/* ============================================
+   PAGE BODY - Main page styles
+   ============================================ */
+body {
+    font-family: 'Open Sans', sans-serif;  /* Sets the main font */
+    background-color: #F8F9FA;             /* Light gray background */
+    color: #333333;                        /* Dark gray text */
+    line-height: 1.6;                      /* Space between lines */
+    padding: 20px;                         /* Space around the page edges */
+}
+
+/* ============================================
+   CONTAINER - The white box in the middle
+   ============================================ */
+.container {
+    max-width: 800px;          /* Stops container from getting too wide */
+    margin: 0 auto;            /* Centers the box horizontally */
+    background-color: #FFFFFF; /* White background inside */
+    padding: 40px;             /* Space inside the box */
+    border-radius: 12px;       /* Rounds the corners */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Subtle shadow effect */
+}
+
+/* ============================================
+   HEADINGS - Titles on the page
+   ============================================ */
+h1, h2 {
+    font-family: 'Playfair Display', serif; /* Fancy font for titles */
+    color: #1A2B4C;                        /* Dark blue color */
+}
+
+h1 {
+    font-size: 2.8rem;         /* Large main title */
+    margin-bottom: 0.2rem;     /* Small space below */
+}
+
+h2 {
+    font-size: 1.8rem;         /* Section titles */
+    margin-top: 2rem;          /* Space above */
+    margin-bottom: 0.8rem;     /* Space below */
+    border-bottom: 3px solid #2E86AB; /* Blue underline */
+    padding-bottom: 0.3rem;    /* Space between text and underline */
+    display: inline-block;     /* Underline only under the text */
+}
+
+/* ============================================
+   SUBTITLE - The text under the main title
+   ============================================ */
+.subtitle {
+    font-size: 1.1rem;         /* Slightly bigger text */
+    color: #2E86AB;            /* Blue color */
+    font-weight: 600;          /* Bold text */
+    margin-bottom: 1.5rem;     /* Space below */
+}
+
+/* ============================================
+   ABOUT CONTENT - Story and mission paragraphs
+   ============================================ */
+.about-content p {
+    margin-bottom: 1rem;       /* Space between paragraphs */
+}
+
+/* ============================================
+   TRACKER SECTION - Styles the statistics box
+   ============================================ */
+.tracker-section {
+    margin-top: 2rem;        /* Space above the box */
+    padding: 20px;           /* Space inside the box */
+    background-color: #F8F9FA; /* Light gray background */
+    border-radius: 12px;     /* Rounded corners */
+    border-left: 4px solid #2E86AB; /* Blue bar on the left side */
+}
+
+.tracker-section h2 {
+    margin-top: 0;  /* Removes extra space above heading */
+}
+
+.tracker-list {
+    list-style: none;  /* Removes default bullet points */
+    padding: 0;        /* Removes default padding */
+    margin: 1rem 0 0 0; /* Space above the list */
+}
+
+.tracker-list li {
+    padding: 10px 15px;        /* Space inside each item */
+    margin-bottom: 8px;        /* Space between items */
+    background-color: #FFFFFF; /* White background */
+    border-radius: 8px;        /* Rounded corners */
+    border: 1px solid #e0e0e0; /* Light gray border */
+    font-weight: 600;          /* Makes text bold */
+    color: #1A2B4C;            /* Dark blue text */
+}
+
+.tracker-list li::before {
+    content: "✓ ";     /* The checkmark symbol */
+    color: #2E86AB;    /* Blue color for checkmark */
+    font-weight: 700;  /* Makes checkmark bold */
+}
+
+/* ============================================
+   FOOTER - Bottom section with social links
+   ============================================ */
+footer {
+    margin-top: 3rem;          /* Space above footer */
+    padding-top: 2rem;         /* Space inside top */
+    border-top: 1px solid #b87825; /* Gold line on top */
+    text-align: center;        /* Centers everything */
+    background-color: #2552ac; /* Blue background */
+    color: #F8F9FA;            /* Light text for contrast */
+    margin-left: -40px;        /* Stretches to container edges */
+    margin-right: -40px;
+    margin-bottom: -40px;
+    padding-left: 40px;
+    padding-right: 40px;
+    border-radius: 0 0 12px 12px; /* Rounds only bottom corners */
+}
+
+footer p {
+    color: #d2deea;            /* Light blue-gray text */
+    font-weight: 600;          /* Bold text */
+}
+
+.social-links {
+    margin: 15px 0 10px;       /* Space around */
+    display: flex;             /* Lines up horizontally */
+    justify-content: center;   /* Centers the links */
+    gap: 25px;                 /* Space between each link */
+    flex-wrap: wrap;           /* Wraps on small screens */
+}
+
+.social-links a {
+    color: #a9a4d5;            /* Lavender/purple color */
+    text-decoration: none;     /* Removes underline */
+    font-weight: 600;          /* Bold text */
+    padding: 5px 12px;         /* Space around each link */
+    border-radius: 20px;       /* Rounded corners */
+    transition: all 0.2s ease; /* Smooth hover effect */
+    background-color: rgba(255,255,255,0.05); /* Slightly transparent white */
+}
+
+.social-links a:hover {
+    color: #8d4acb;            /* Darker purple text */
+    background-color: #813394; /* Purple background */
+    text-decoration: none;     /* Keep underline off */
+}
+
+.copyright {
+    font-size: 0.85rem;        /* Smaller text */
+    opacity: 0.7;              /* Slightly faded/transparent */
+    margin-top: 10px;          /* Space above */
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - Changes for phones/small screens
+   ============================================ */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;         /* Less padding on phones */
+    }
+    
+    footer {
+        margin-left: -20px;    /* Less stretching on phones */
+        margin-right: -20px;
+        margin-bottom: -20px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    .tracker-section {
+        padding: 15px;         /* Less padding on phones */
+    }
+    
+    .tracker-list li {
+        padding: 8px 12px;     /* Less padding on phones */
+        font-size: 0.9rem;     /* Smaller text on phones */
+    }
+    
+    h1 {
+        font-size: 2.2rem;     /* Smaller title on phones */
+    }
+}
