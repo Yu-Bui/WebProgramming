@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | PKtrack</title>
+
+    <!-- Poké Ball favicon shown in the browser tab -->
+    <link rel="icon" type="image/webp" href="pokeball.webp">
+    <link rel="shortcut icon" href="pokeball.webp">
+
+    <!-- External stylesheet (required deliverable) -->
+    <link rel="stylesheet" href="style_week3.css">
+
+    <!-- Google Fonts: Open Sans for body, Playfair Display for headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!--
+        FLEXBOX LAYOUT
+        .page-layout  → column: header, main, footer stacked vertically
+        .main-header  → row: brand left, nav right
+        .content-area → row: about-content (left) + tracker-section (right)
+        .main-footer  → column: centered text + horizontal social links
+    -->
+    <div class="page-layout">
+
+        <!-- Site header with brand + navigation links -->
+        <header class="main-header">
+            <a href="#" class="brand">
+                <img src="pokeball.webp" alt="PKtrack Poké Ball logo" class="brand-icon"> PKtrack
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#" class="active">About Us</a></li>
+                    <li><a href="#">Stats</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Two-column main content: story on the left, stats box on the right -->
+        <main class="content-area">
+
+            <section class="about-content">
+                <h1>About Us</h1>
+                <p class="subtitle">Who we are &amp; what we do</p>
+
+                <h2>Our Story</h2>
+                <p>
+                    As passionate Pokémon Champions players ourselves, we noticed a significant gap in the game's user experience.
+                    While the game itself is incredibly fun and competitive, there's no easy way for players to track their progress and performance over time.
+                    Currently, players have to boot up their Nintendo Switch or open the game on their device just to check a single stat like their current rank or win rate.
+                    This process is time-consuming and frustrating, especially when you just want to quickly see how you've been performing lately.
+                </p>
+                <p>
+                    We found ourselves constantly asking questions like: "What's my win rate this season?" or "Which Pokémon do I actually perform best with?"
+                    The game doesn't provide these insights in an accessible way, and that's where the idea for PKtrack was born.
+                    We wanted to create a solution that would give players the data they need without the hassle of constantly loading up the game.
+                </p>
+
+                <h2>Our Mission</h2>
+                <p>
+                    Our mission is to provide players with services that allow for some nice quality of life functionalities that Pokémon Champions doesn't fully allow.
+                    These functionalities include personal stats such as win–lose ratio, favorite Pokémon to use, and viewing other players' stats as well.
+                    We also allow for private settings, in case some players want the functionalities, but not the vulnerabilities of having your favorite strategies used.
+                </p>
+            </section>
+
+            <!-- Sidebar showing a sample of tracked statistics -->
+            <aside class="tracker-section">
+                <h2>Statistics We Track</h2>
+                <ul class="tracker-list">
+                    <li>Current rank</li>
+                    <li>Most played Pokémon</li>
+                    <li>Win rate of Singles/Double Battles</li>
+                    <li>Recent matches</li>
+                    <li>Number of Achievements</li>
+                </ul>
+            </aside>
+
+        </main>
+
+        <!-- Footer with contact links and up to date copyright -->
+        <footer class="main-footer">
+            <p class="connect-label">Connect with us</p>
+
+            <!-- target="_blank" + rel="noopener" opens safely in a new tab -->
+            <div class="social-links">
+                <a href="https://x.com/AsianPlant" target="_blank" rel="noopener">Twitter</a>
+                <a href="https://github.com/Yu-Bui" target="_blank" rel="noopener">GitHub</a>
+            </div>
+
+            <p class="copyright">&copy; 2026 PKtrack. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
