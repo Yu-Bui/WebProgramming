@@ -1,0 +1,294 @@
+/* ==================================
+   DARK MODE PALETTE
+   Background (Deep Navy):   #0F172A
+   Card Surface:             #1E293B
+   Elevated Surface:         #334155
+   Primary Text (Off-white): #F1F5F9
+   Muted Text:               #94A3B8
+   Accent (Cyan/Teal):       #38BDF8
+   Secondary Accent (Amber): #FBBF24
+   Footer Surface:           #020617
+   ================================== */
+
+/* Global reset: remove default spacing, include padding in widths */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base typography and dark page background */
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #0F172A;
+    color: #F1F5F9;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Central dark card; flex column stacks header → main → footer */
+.page-layout {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #1E293B;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Header: brand on left, nav on right */
+.main-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #334155;
+}
+
+/* Brand logo text + icon */
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #38BDF8;
+    text-decoration: none;
+    display: inline-flex;      /* keeps icon and text on the same baseline */
+    align-items: center;
+    gap: 8px;                  /* space between icon and text */
+}
+
+/* Poké Ball icon shown next to the brand name */
+.brand-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;   /* keeps the ball perfectly round */
+}
+
+/* Horizontal nav link row */
+.main-nav .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    list-style: none;
+}
+
+/* Default nav link style */
+.nav-list a {
+    text-decoration: none;
+    color: #CBD5E1;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hover / keyboard focus state for nav links */
+.nav-list a:hover,
+.nav-list a:focus-visible {
+    background-color: #38BDF8;
+    color: #0F172A;
+}
+
+/* Active page indicator (current link) */
+.nav-list a.active {
+    color: #38BDF8;
+    border-bottom: 2px solid #FBBF24;
+    padding-bottom: 4px;
+}
+
+/* Two-column wrapper: about text + tracker sidebar */
+.content-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+/* Left column — flexible width, grows to fill space */
+.about-content {
+    flex: 2 1 400px;
+    min-width: 0;
+}
+
+/* Right column — compact sidebar card */
+.tracker-section {
+    flex: 1 1 260px;
+    padding: 20px;
+    background-color: #0F172A;
+    border-radius: 12px;
+    border-left: 4px solid #38BDF8;
+}
+
+/* Heading font and color */
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    color: #F1F5F9;
+}
+
+/* Main page title */
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.2rem;
+}
+
+/* Section headings with cyan underline */
+h2 {
+    font-size: 1.6rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+    border-bottom: 3px solid #38BDF8;
+    padding-bottom: 0.3rem;
+    display: inline-block;
+}
+
+/* Sidebar heading shouldn't push down */
+.tracker-section h2 {
+    margin-top: 0;
+}
+
+/* Subtitle below H1 */
+.subtitle {
+    font-size: 1.1rem;
+    color: #38BDF8;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Paragraph spacing in the story section */
+.about-content p {
+    margin-bottom: 1rem;
+    color: #CBD5E1;
+}
+
+/* Bulletless stats list */
+.tracker-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0 0;
+}
+
+/* Individual stat card */
+.tracker-list li {
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    background-color: #1E293B;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    font-weight: 600;
+    color: #F1F5F9;
+}
+
+/* Arrow prefix on each stat item */
+.tracker-list li::before {
+    content: "►";
+    color: #38BDF8;
+    font-weight: 700;
+}
+
+/* Footer: vertical centering, darkest surface, rounded bottom */
+.main-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    border-top: 1px solid #FBBF24;
+    background-color: #020617;
+    color: #F1F5F9;
+    padding: 2rem 40px;
+    margin: 0;
+    border-radius: 0 0 12px 12px;
+    text-align: center;
+}
+
+/* Footer paragraph text color */
+.main-footer p {
+    color: #94A3B8;
+    font-weight: 600;
+}
+
+/* "Connect with us" label */
+.connect-label {
+    font-size: 1rem;
+    color: #F1F5F9;
+    font-weight: 600;
+}
+
+/* Horizontal row of social links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* Pill-shaped social link buttons */
+.social-links a {
+    color: #38BDF8;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background-color: rgba(56, 189, 248, 0.1);
+    transition: all 0.2s ease;
+}
+
+/* Social link hover / focus */
+.social-links a:hover,
+.social-links a:focus-visible {
+    color: #0F172A;
+    background-color: #FBBF24;
+}
+
+/* Small faded copyright line */
+.copyright {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-top: 10px;
+}
+
+/* Tablet: stack header a bit earlier to avoid nav crowding */
+@media (max-width: 700px) {
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-nav .nav-list {
+        gap: 0.75rem;
+    }
+}
+
+/* Phone: stack columns, tighten padding, shrink headings */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .page-layout {
+        padding: 20px;
+        gap: 1.5rem;
+    }
+
+    .content-area {
+        flex-direction: column;
+    }
+
+    .main-footer {
+        padding: 1.5rem 20px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    .tracker-list li {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+}

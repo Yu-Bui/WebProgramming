@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Mode Toggle</title>
+
+  <style>
+    /* How the page should be when Dark mode is off */
+    :root {
+      --bg-page: #f8fafc;         /* page background */
+      --surface: #ffffff;         /* card background */
+      --surface-elevated: #f1f5f9;/* sidebar background */
+      --text-primary: #0f172a;    /* main text */
+      --text-secondary: #475569;  /* paragraphs */
+      --accent: #0284c7;          /* links and highlights */
+      --border-light: #e2e8f0;    /* thin lines */
+      --shadow: 0 4px 12px rgba(0,0,0,0.05);
+      --footer-bg: #f1f5f9;
+      --toggle-bg: #cbd5e1;       /* the switch track */
+      --toggle-knob: #ffffff;     /* the round circle */
+    }
+
+    /* ============================
+       DARK MODE COLORS
+       When <body> has the class "dark",
+       these colors replace the light ones.
+       That's the whole trick!
+       ============================ */
+    body.dark {
+      --bg-page: #0f172a;
+      --surface: #1e293b;
+      --surface-elevated: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --accent: #38bdf8;
+      --border-light: #334155;
+      --shadow: 0 4px 20px rgba(0,0,0,0.5);
+      --footer-bg: #020617;
+      --toggle-bg: #38bdf8;
+      --toggle-knob: #0f172a;
+    }
+
+    /* Remove default browser spacing */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Page styling - uses the variables above */
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: var(--bg-page);   /* <- variable, not a color */
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
+      /* smooth color change when toggling */
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* The main white/dark card in the middle */
+    .page-layout {
+      max-width: 900px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Header row: brand on left, nav in middle, toggle on right */
+    .main-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* Logo + brand text */
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* Nav links in a row */
+    .main-nav .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-list a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    /* When you hover a nav link, it lights up */
+    .nav-list a:hover,
+    .nav-list a:focus-visible {
+      background-color: var(--accent);
+      color: var(--bg-page);
+    }
+
+    /* The current page link */
+    .nav-list a.active {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    /* ============================
+       THE DARK MODE TOGGLE BUTTON
+       ============================ */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: 40px;
+      padding: 6px 12px 6px 16px;
+      cursor: pointer;        /* shows hand cursor */
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    /* The pill-shaped switch track */
+    .toggle-track {
+      width: 44px;
+      height: 24px;
+      background-color: var(--toggle-bg);
+      border-radius: 40px;
+      position: relative;      /* so the knob can be positioned inside */
+      transition: background-color 0.3s ease;
+    }
+
+    /* The round circle that slides */
+    .toggle-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background-color: var(--toggle-knob);
+      border-radius: 50%;
+      transition: transform 0.3s ease;  /* slides smoothly */
+    }
+
+    /* When dark mode is on, slide the knob to the right */
+    body.dark .toggle-knob {
+      transform: translateX(20px);
+    }
+
+    .toggle-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      min-width: 2.5rem;
+    }
+
+    /* Two-column area: text on left, sidebar on right */
+    .content-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .about-content {
+      flex: 2 1 400px;
+      min-width: 0;
+    }
+
+    .tracker-section {
+      flex: 1 1 260px;
+      padding: 20px;
+      background-color: var(--surface-elevated);
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--text-primary);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.2rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 0.3rem;
+      display: inline-block;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .about-content p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+
+    /* Bullet-less list of stats */
+    .tracker-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0 0;
+    }
+
+    .tracker-list li {
+      padding: 10px 15px;
+      margin-bottom: 8px;
+      background-color: var(--surface);
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Arrow before each stat */
+    .tracker-list li::before {
+      content: "►";
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    /* Footer at the bottom */
+    .main-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      border-top: 1px solid var(--accent);
+      background-color: var(--footer-bg);
+      color: var(--text-primary);
+      padding: 2rem 40px;
+      border-radius: 0 0 12px 12px;
+      text-align: center;
+    }
+
+    .connect-label {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background-color: rgba(56, 189, 248, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .social-links a:hover {
+      color: var(--bg-page);
+      background-color: var(--accent);
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    /* If screen is small, stack things */
+    @media (max-width: 700px) {
+      .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .page-layout { padding: 20px; }
+      .content-area { flex-direction: column; }
+      h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Everything is inside this big card -->
+  <div class="page-layout">
+
+    <!-- TOP HEADER: brand, nav, and the toggle -->
+    <header class="main-header">
+
+      <!-- Brand name with a pokeball icon -->
+      <a href="#" class="brand">
+        <img src="pokeball.webp" alt="Pokeball" class="brand-icon">
+        PKtrack
+      </a>
+
+      <!-- Navigation links -->
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="#">Home</a></li>
+          <li><a href="#" class="active">About Us</a></li>
+          <li><a href="#">Stats</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- THE DARK MODE BUTTON
+           - Clicking it runs JavaScript that adds/removes "dark" on <body>
+           - The little knob slides left/right to show which mode we're in
+           - The label text changes between "Light" and "Dark" -->
+      <button class="theme-toggle" id="themeToggle">
+        <span class="toggle-label" id="toggleLabel">Light</span>
+        <span class="toggle-track">
+          <span class="toggle-knob"></span>
+        </span>
+      </button>
+
+    </header>
+
+    <!-- MAIN CONTENT: two columns -->
+    <main class="content-area">
+
+      <!-- Left column: the story text -->
+      <section class="about-content">
+        <h1>About Us</h1>
+        <p class="subtitle">Who we are &amp; what we do</p>
+
+        <h2>Our Story</h2>
+        <p>
+          As passionate Pokémon Champions players ourselves, we noticed
+          a gap in the game's user experience...
+        </p>
+        <p>
+          We found ourselves asking: "What's my win rate this season?"...
+        </p>
+
+        <h2>Our Mission</h2>
+        <p>
+          Our mission is to give players quality of life features...
+        </p>
+      </section>
+
+      <!-- Right column: little sidebar with stats -->
+      <aside class="tracker-section">
+        <h2>Statistics We Track</h2>
+        <ul class="tracker-list">
+          <li>Current rank</li>
+          <li>Most played Pokémon</li>
+          <li>Win rate</li>
+          <li>Recent matches</li>
+          <li>Achievements</li>
+        </ul>
+      </aside>
+
+    </main>
+
+    <!-- FOOTER with links and copyright -->
+    <footer class="main-footer">
+      <p class="connect-label">Connect with us</p>
+      <div class="social-links">
+        <a href="https://x.com/AsianPlant" target="_blank">Twitter</a>
+        <a href="https://github.com/Yu-Bui" target="_blank">GitHub</a>
+      </div>
+      <p class="copyright">&copy; 2026 PKtrack. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT allows for the button to work -->
+  <script>
+    // Grab the elements we need from the page
+    var toggleButton = document.getElementById("themeToggle");
+    var toggleLabel  = document.getElementById("toggleLabel");
+
+    // ---------- FUNCTION: turn dark mode on or off ----------
+    function setTheme(isDark) {
+      if (isDark) {
+        // Add "dark" class to <body> so the dark CSS variables kick in
+        document.body.classList.add("dark");
+        toggleLabel.textContent = "Dark";
+      } else {
+        // Remove "dark" class to go back to light colors
+        document.body.classList.remove("dark");
+        toggleLabel.textContent = "Light";
+      }
+    }
+
+    // ---------- ON PAGE LOAD: check saved preference ----------
+    // localStorage remembers what the user picked last time
+    var saved = localStorage.getItem("theme");
+
+    if (saved === "dark") {
+      setTheme(true);
+    } else if (saved === "light") {
+      setTheme(false);
+    } else {
+      // No saved choice - check the user's system setting
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setTheme(prefersDark);
+    }
+
+    // ---------- WHEN THE BUTTON IS CLICKED ----------
+    toggleButton.addEventListener("click", function () {
+      // Is dark mode currently on?
+      var isDarkNow = document.body.classList.contains("dark");
+
+      // Flip it (if it was dark, go light; if light, go dark)
+      setTheme(!isDarkNow);
+
+      // Remember the new choice for next visit
+      localStorage.setItem("theme", !isDarkNow ? "dark" : "light");
+    });
+  </script>
+
+</body>
+</html>
