@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- login.html — signin page. Shares the layout + css with register.html, and only the form and heading are different -->
+<html lang="en">
+<head>
+  <!-- utf-8 so the © in the footer will show up correctly -->
+  <meta charset="UTF-8">
+  <!-- Helps with website render on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- "page | site" pattern -->
+  <title>Login | PKtrack</title>
+  <!-- the ONLY stylesheet the whole site uses. the dark-mode toggle
+       works because pktrack.css defines everything as CSS variables
+       and body.dark will override those variables -->
+  <link rel="stylesheet" href="css/pktrack.css">
+</head>
+<body>
+  <!-- .page-layout = the rounded card in the middle -->
+  <div class="page-layout">
+
+    <header class="main-header">
+      <!-- logo + name wrapped in ONE <a> so clicking either the image or the text goes home.-->
+      <a href="about.html" class="brand">
+        <img src="pokeball.webp" alt="Pokeball" class="brand-icon">
+        PKtrack
+      </a>
+
+      <!-- nav > ul > li = the accessible menu pattern.
+           the href="#" placeholders (Stats/Privacy/Contact) don't go anywhere yet — clicking them just jumps to the top of the 
+           page. replace with real URLs when those pages exist -->
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="about.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Stats</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Contact</a></li>
+
+          <!-- class="active" highlights THIS page in the nav (it gets
+               the cyan color + underline from pktrack.css).
+               on register.html there's no active class here because
+               Register isn't in the nav list -->
+          <li><a href="login.html" class="active">Login</a></li>
+        </ul>
+      </nav>
+
+      <!-- submit button design -->
+      <button class="theme-toggle" id="themeToggle" type="button">
+        <span class="toggle-label" id="toggleLabel">Light</span>
+        <span class="toggle-track"><span class="toggle-knob"></span></span>
+      </button>
+    </header>
+
+    <!-- only one <main> per page -->
+    <main class="auth-area">
+      <!-- <section> is right here because the login card is a
+           self-contained piece of content with its own heading.
+           .auth-card centres it and gives it the elevated background -->
+      <section class="auth-card">
+        <!-- one <h1> per page -->
+        <h1>Login</h1>
+        <p class="subtitle">Welcome back, Trainer</p>
+
+        <!-- action="/login" MUST match app.post("/login") in
+             server.js. If either file renames the route, then it results in 404s. -->
+        <form class="auth-form" action="/login" method="POST">
+
+          <div class="form-field">
+            <!-- label for="username" is linked to id="username" on the
+                 input below, which makes clicking the word
+                 "Username" focus the box, and what makes screen
+                 readers announce them together -->
+            <label for="username">Username</label>
+
+            <!-- name="username" is what the server reads as
+                 req.body.username. The maxlength="50" matches the DB
+                 varchar(50) column and validateUsername's upper bound.
+                 no minlength here — login should accept any length -->
+            <input type="text" name="username" id="username"
+                   autocomplete="username" maxlength="50" required>
+          </div>
+
+          <div class="form-field">
+            <label for="password">Password</label>
+
+            <!-- type="password" masks the characters. important: this is visual ONLY -->
+            <input type="password" name="password" id="password"
+                   autocomplete="current-password" maxlength="200" required>
+          </div>
+
+          <!-- type="submit" fires the form POST. "Login" here is
+               just the label the user sees -->
+          <button type="submit" class="btn-primary">Login</button>
+        </form>
+
+        <!-- link to the sibling page. served statically by Express, no server-side routing needed -->
+        <p class="auth-switch">Don't have an account? <a href="register.html">Register here</a></p>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <p class="connect-label">Connect with us</p>
+      <div class="social-links">
+        <!-- target="_blank" = open in new tab.
+             rel="noopener noreferrer" is the SECURITY pair that goes
+             with it:
+               - noopener: the new tab can't reach window.opener and
+                 redirect OUR tab somewhere else (tabnabbing)
+               - noreferrer: also hides the Referer header
+             every external link on the site should have both. -->
+        <a href="https://x.com/AsianPlant" target="_blank" rel="noopener noreferrer">Twitter</a>
+        <a href="https://github.com/Yu-Bui" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <!-- &copy; is the HTML entity for ©. safer than pasting the raw
+           character because it renders no matter what encoding the
+           page ends up in -->
+      <p class="copyright">&copy; 2026 PKtrack. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- loaded at the very end of <body> -->
+  <script src="js/theme.js"></script>
+</body>
+</html>

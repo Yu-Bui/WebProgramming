@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- register.html — signup page. head is basically copy-pasted from
+     login.html so both pages look identical at the top -->
+<html lang="en">
+<head>
+  <!-- utf-8 so the © in the footer and the é in "Pokémon" show up -->
+  <meta charset="UTF-8">
+  <!-- without this the page looks zoomed out on my phone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- tab title, matches the <h1> below so people know where they are -->
+  <title>Register | PKtrack</title>
+  <!-- one stylesheet for every page. express.static serves this out
+       of public/css/pktrack.css so the path is relative to public/ -->
+  <link rel="stylesheet" href="css/pktrack.css">
+</head>
+<body>
+  <!-- the big rounded card in the middle. flex column so header,
+       main, footer stack top to bottom with an even gap -->
+  <div class="page-layout">
+
+    <header class="main-header">
+      <!-- logo + name in one link so clicking either goes home.
+           alt text matters for screen readers and if pokeball.webp
+           fails to load (shows the alt instead of a broken image icon) -->
+      <a href="about.html" class="brand">
+        <img src="pokeball.webp" alt="Pokeball" class="brand-icon">
+        PKtrack
+      </a>
+
+      <!-- nav > ul > clicking them just jumps to the
+           top of the page, stops broken links -->
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="about.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Stats</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Contact</a></li>
+          <!-- NOTE: no class="active" here — Register isn't in the nav, so nothing should be highlighted -->
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+
+      <!-- the little pill switch. type="button" so if anyone ever
+           wraps the header in a <form>, clicking this won't submit it -->
+      <button class="theme-toggle" id="themeToggle" type="button">
+        <span class="toggle-label" id="toggleLabel">Light</span>
+        <span class="toggle-track"><span class="toggle-knob"></span></span>
+      </button>
+    </header>
+
+    <!-- <main> = the primary content of this page. there should be
+         only one per page. .auth-area centres the card horizontally -->
+    <main class="auth-area">
+      <!-- .auth-card is the boxed panel with the form. it's a
+           <section> because it's a self-contained chunk of content
+           with its own heading -->
+      <section class="auth-card">
+        <!-- only one <h1> per page — good for screen readers and SEO.
+             the site name "PKtrack" in the header is just text, not a
+             heading, so it doesn't count -->
+        <h1>Register</h1>
+        <p class="subtitle">Start tracking your battles</p>
+
+        <!-- action="/register" MUST match app.post("/register", ...)
+             in server.js — if one changes and the other doesn't, the
+             form 404s. method="POST" because we're sending a password:
+             GET would stick it in the URL bar, browser history, and
+             server logs. NEVER send passwords with GET -->
+        <form class="auth-form" action="/register" method="POST">
+
+          <div class="form-field">
+            <!-- <label for="username"> is wired to id="username" below.
+                 that's what makes clicking the word "Username" focus
+                 the input, and what makes screen readers announce
+                 "Username, text field" instead of just "text field" -->
+            <label for="username">Username</label>
+
+            <!-- name="username" is the key the server reads as
+                 req.body.username. if this doesn't match the server,
+                 the server sees undefined and rejects the form.
+                 the minlength/maxlength/pattern attributes COPY the
+                 server's validateUsername() rules:
+                   3-50 chars, only letters/digits/dot/dash/underscore.
+                 duplicated on purpose — the browser gives instant
+                 feedback (no round trip), and the server still
+                 enforces the rules for anyone bypassing the form
+                 with curl or devtools.
+                 ⚠ if i change the rules i MUST change both places. -->
+            <input type="text" name="username" id="username"
+                   autocomplete="username" minlength="3" maxlength="50"
+                   pattern="[A-Za-z0-9_.-]+" required>
+          </div>
+
+          <div class="form-field">
+            <label for="email">E-mail</label>
+
+            <!-- type="email" gives phones an @ key on the keyboard
+                 and makes the browser do a basic "@ and dot" check.
+                 the server regex is a bit stricter (needs a dot after
+                 the @), so a value the browser accepts can still be
+                 rejected server-side. 
+                 no "confirm email" field here should be printed -->
+            <input type="email" name="email" id="email"
+                   autocomplete="email" maxlength="100" required>
+          </div>
+
+          <div class="form-field">
+            <label for="password">Password</label>
+
+            <!-- autocomplete="new-password" tells password managers
+                 "this is a SIGNUP form, offer to generate a strong one."
+                 minlength="8" matches the server's validatePassword().
+                 no uppercase/symbol rule on purpose — length is the
+                 main thing that matters for strength, and forcing
+                 symbols just makes people write "Password1!".
+                 no "confirm password" field either modern password
+                 managers fill it in for the user, and the whole point
+                 of "confirm" is to catch typos in a field you can't
+                 see. -->
+            <input type="password" name="password" id="password"
+                   autocomplete="new-password" minlength="8" maxlength="200" required>
+          </div>
+
+          <!-- type="submit" fires the form POST.
+               the text "Create account" is just what the user sees;
+               the server never looks at it -->
+          <button type="submit" class="btn-primary">Create account</button>
+        </form>
+
+        <!-- mirror of the "Register here" link on login.html so people
+             can bounce between the two pages easily -->
+        <p class="auth-switch">Already have an account? <a href="login.html">Login here</a></p>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <p class="connect-label">Connect with us</p>
+      <div class="social-links">
+        <!-- target="_blank" opens in a new tab.
+             rel="noopener noreferrer" is the security pair that
+             ALWAYS goes with target="_blank"
+             (Same as on login.html — worth checking every external
+             link on the site has them.) -->
+        <a href="https://x.com/AsianPlant" target="_blank" rel="noopener noreferrer">Twitter</a>
+        <a href="https://github.com/Yu-Bui" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <!-- &copy; is the HTML entity for © -->
+      <p class="copyright">&copy; 2026 PKtrack. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- script at the bottom of <body> so the DOM already exists when
+       it runs and so parsing it
+       doesn't block the page from rendering.
+       js/theme.js reads #themeToggle and #toggleLabel above — if
+       those ids ever change, the toggle silently stops working -->
+  <script src="js/theme.js"></script>
+</body>
+</html>
