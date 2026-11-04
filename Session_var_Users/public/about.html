@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | PKtrack</title>
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="css/pktrack.css">
+</head>
+<body>
+  <div class="page-layout">
+
+    <!-- Header with logo, nav, and dark mode toggle -->
+    <header class="main-header">
+      <a href="about.html" class="brand">
+        <img src="pokeball.png" alt="Pokeball" class="brand-icon">
+        PKtrack
+      </a>
+
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="about.html">Home</a></li>
+          <!-- The "active" class highlights the page user is on -->
+          <li><a href="about.html" class="active">About Us</a></li>
+          <li><a href="#">Stats</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button">
+        <span class="toggle-label" id="toggleLabel">Light</span>
+        <span class="toggle-track"><span class="toggle-knob"></span></span>
+      </button>
+    </header>
+
+    <!-- Main content for the About page -->
+    <main class="content-area">
+      <section class="about-content">
+        <h1>About Us</h1>
+        <p class="subtitle">Who we are &amp; what we do</p>
+
+        <h2>Our Story</h2>
+        <p>
+          As passionate Pokémon Champions players ourselves, we noticed
+          a gap in the game's user experience.
+        </p>
+        <p>
+          We found ourselves asking: "What's my currentwin rate this season?"
+        </p>
+
+        <h2>Our Mission</h2>
+        <p>
+          Our mission is to give players quality of life features.
+        </p>
+      </section>
+
+      <!-- Sidebar listing stats -->
+      <aside class="tracker-section">
+        <h2>Statistics We Track</h2>
+        <ul class="tracker-list">
+          <li>Current rank</li>
+          <li>Most played Pokémon</li>
+          <li>Win rate</li>
+          <li>Recent matches</li>
+          <li>Achievements</li>
+        </ul>
+      </aside>
+    </main>
+
+    <!-- Footer with external links -->
+    <footer class="main-footer">
+      <p class="connect-label">Connect with us</p>
+      <div class="social-links">
+        <!-- target="_blank" opens in a new tab -->
+        <a href="https://x.com/AsianPlant" target="_blank" rel="noopener noreferrer">Twitter</a>
+        <a href="https://github.com/Yu-Bui" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="copyright">&copy; 2026 PKtrack. All rights reserved.</p>
+    </footer>
+
+  </div>
+  <!-- Script for the dark mode toggle -->
+  <script src="js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | PKtrack</title>
+  <link rel="stylesheet" href="css/pktrack.css">
+</head>
+<body>
+  <div class="page-layout">
+
+    <header class="main-header">
+      <a href="about.html" class="brand">
+        <img src="pokeball.png" alt="Pokeball" class="brand-icon">
+        PKtrack
+      </a>
+
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="about.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Stats</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Contact</a></li>
+          <!-- Highlight current page -->
+          <li><a href="login.html" class="active">Login</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button">
+        <span class="toggle-label" id="toggleLabel">Light</span>
+        <span class="toggle-track"><span class="toggle-knob"></span></span>
+      </button>
+    </header>
+
+    <main class="auth-area">
+      <section class="auth-card">
+        <h1>Login</h1>
+        <p class="subtitle">Welcome back, Trainer</p>
+
+        <!-- The form sends data to the /login route using POST -->
+        <form class="auth-form" action="/login" method="POST">
+          <div class="form-field">
+            <label for="username">Username</label>
+            <!-- name="username" is how the server reads this data -->
+            <input type="text" name="username" id="username"
+                   autocomplete="username" maxlength="50" required>
+          </div>
+
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password"
+                   autocomplete="current-password" maxlength="200" required>
+          </div>
+
+          <button type="submit" class="btn-primary">Login</button>
+        </form>
+
+        <!-- Link to the register page -->
+        <p class="auth-switch">Don't have an account? <a href="register.html">Register here</a></p>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <p class="connect-label">Connect with us</p>
+      <div class="social-links">
+        <a href="https://x.com/AsianPlant" target="_blank" rel="noopener noreferrer">Twitter</a>
+        <a href="https://github.com/Yu-Bui" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="copyright">&copy; 2026 PKtrack. All rights reserved.</p>
+    </footer>
+
+  </div>
+  <script src="js/theme.js"></script>
+</body>
+</html>
