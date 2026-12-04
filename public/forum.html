@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Header of page -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forum | PKtrack</title>
+  <link rel="icon" href="/pokeball.png">
+  <link rel="stylesheet" href="/css/pktrack.css">
+</head>
+<body>
+  <div class="page-layout">
+
+    <!-- Header of the site that has navigation bar and theme toggle -->
+    <header class="main-header">
+      <a href="/about.html" class="brand">
+        <img src="/pokeball.png" alt="" class="brand-icon">
+        PKtrack
+      </a>
+
+      <!-- Navigation bar for site that takes user to different pages for site -->
+      <nav class="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="/about.html">Home</a></li>
+          <li><a href="/pokedex.html">Pokédex</a></li>
+          <li><a href="/forum.html" class="active" aria-current="page">Forum</a></li>
+          <li data-auth="in"><a href="/teams">Teams</a></li>
+          <li data-auth="in"><a href="/matches">Matches</a></li>
+          <li data-auth="in"><a href="/stats">Stats</a></li>
+          <li data-auth="in"><a href="/profile">Profile</a></li>
+          <li data-auth="out"><a href="/login.html">Login</a></li>
+          <li data-auth="out"><a href="/register.html">Register</a></li>
+          <li data-auth="in"><a href="/logout">Logout</a></li>
+        </ul>
+      </nav>
+
+
+      <!-- Right side that shows user who is logged in -->
+      <div class="header-right">
+        <!-- Filled in by auth.js once we know who is logged in -->
+        <span class="user-badge" data-auth="in">Trainer <strong data-username></strong></span>
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span class="toggle-label" id="toggleLabel">Light</span>
+          <span class="toggle-track"><span class="toggle-knob"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main content area of the site that has forum posts and search bar -->
+    <main class="page-content">
+      <div class="page-title list-header">
+        <div>
+          <h1>Team Forum</h1>
+          <p class="subtitle">Teams shared by other trainers</p>
+        </div>
+        <a href="/teams" class="btn-primary" data-auth="in">Share one of your teams</a>
+        <a href="/login.html" class="btn-secondary" data-auth="out">Log in to share a team</a>
+      </div>
+
+      <!-- Toolbar that has search bar and sort dropdown for forum posts -->
+      <div class="toolbar">
+        <label class="visually-hidden" for="forumSearch">Search posts</label>
+        <input type="search" id="forumSearch" placeholder="Search by title, trainer, team or Pokémon…" autocomplete="off">
+        <label class="visually-hidden" for="sort">Sort posts</label>
+        <select id="sort">
+          <option value="new">Newest</option>
+          <option value="top">Most liked</option>
+        </select>
+      </div>
+
+      <p class="status-text" id="forumStatus">Loading…</p>
+      <ul class="post-list" id="postList"></ul>
+    </main>
+
+    <!-- Footer of the site that has links to socials -->
+    <footer class="main-footer">
+      <p class="connect-label">Connect with us</p>
+      <div class="social-links">
+        <a href="https://x.com/AsianPlant" target="_blank" rel="noopener noreferrer">Twitter</a>
+        <a href="https://github.com/Yu-Bui" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+      <p class="copyright">Pokémon data from <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokeAPI</a> &middot; &copy; 2026 PKtrack. All rights reserved.</p>
+    </footer>
+
+  </div>
+  <script src="/js/theme.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pkdata.js"></script>
+  <script src="/js/forum.js"></script>
+</body>
+</html>

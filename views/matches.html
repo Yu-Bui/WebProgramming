@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matches | PKtrack</title>
+  <link rel="icon" href="/pokeball.png">
+  <link rel="stylesheet" href="/css/pktrack.css">
+</head>
+<body class="logged-in">
+  <div class="page-layout">
+
+    <header class="main-header">
+      <a href="/about.html" class="brand">
+        <img src="/pokeball.png" alt="" class="brand-icon">
+        PKtrack
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="/about.html">Home</a></li>
+          <li><a href="/pokedex.html">Pokédex</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li data-auth="in"><a href="/teams">Teams</a></li>
+          <li data-auth="in"><a href="/matches" class="active" aria-current="page">Matches</a></li>
+          <li data-auth="in"><a href="/stats">Stats</a></li>
+          <li data-auth="in"><a href="/profile">Profile</a></li>
+          <li data-auth="out"><a href="/login.html">Login</a></li>
+          <li data-auth="out"><a href="/register.html">Register</a></li>
+          <li data-auth="in"><a href="/logout">Logout</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <!-- Filled in by auth.js once we know who is logged in -->
+        <span class="user-badge" data-auth="in">Trainer <strong data-username></strong></span>
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span class="toggle-label" id="toggleLabel">Light</span>
+          <span class="toggle-track"><span class="toggle-knob"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-title">
+        <h1>My Matches</h1>
+        <p class="subtitle">Log, edit and delete your battles</p>
+      </div>
+
+      <!-- CREATE / UPDATE form -->
+      <section class="panel">
+        <h2 id="formTitle">Log a match</h2>
+        <form id="matchForm" class="auth-form match-form" novalidate>
+          <div class="match-fields">
+            <fieldset class="form-field plain-fieldset">
+              <legend class="field-legend">Result</legend>
+              <div class="radio-row">
+                <label><input type="radio" name="result" value="win" checked><span>Win</span></label>
+                <label><input type="radio" name="result" value="loss"><span>Loss</span></label>
+              </div>
+            </fieldset>
+            <div class="form-field">
+              <label for="played_on">Date</label>
+              <input type="date" name="played_on" id="played_on" required>
+            </div>
+            <div class="form-field">
+              <label for="opponent">Opponent (optional)</label>
+              <input type="text" name="opponent" id="opponent" maxlength="50">
+            </div>
+            <div class="form-field">
+              <label for="teamSelect">Team used (optional)</label>
+              <select id="teamSelect"><option value="">— No saved team —</option></select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="notes">Notes (optional)</label>
+            <textarea name="notes" id="notes" maxlength="500" placeholder="What worked? What didn't?"></textarea>
+          </div>
+
+          <h3 class="section-label">Pokémon used</h3>
+          <p class="muted sp-help">Pick a saved team above to fill these in, or add them one by one. Stat Points: up to 66 total, 32 per stat.</p>
+          <div id="matchPokemon"></div>
+
+          <p class="flash" id="formFlash" role="status"></p>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary" id="saveBtn">Add match</button>
+            <button type="button" class="btn-secondary" id="cancelEdit" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- READ list with Edit / Delete buttons -->
+      <section class="panel">
+        <div class="list-header">
+          <div>
+            <h2>Match history</h2>
+            <span class="muted" id="matchSummary"></span>
+          </div>
+          <div class="toolbar">
+            <label class="visually-hidden" for="filter">Show</label>
+            <select id="filter">
+              <option value="">All results</option>
+              <option value="win">Wins only</option>
+              <option value="loss">Losses only</option>
+            </select>
+          </div>
+        </div>
+        <p class="status-text" id="listStatus">Loading…</p>
+        <ul class="match-list" id="matchList"></ul>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <p class="connect-label">Connect with us</p>
+      <div class="social-links">
+        <a href="https://x.com/AsianPlant" target="_blank" rel="noopener noreferrer">Twitter</a>
+        <a href="https://github.com/Yu-Bui" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+      <p class="copyright">Pokémon data from <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokeAPI</a> &middot; &copy; 2026 PKtrack. All rights reserved.</p>
+    </footer>
+
+  </div>
+  <script src="/js/theme.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pkdata.js"></script>
+  <script src="/js/team-editor.js"></script>
+  <script src="/js/matches.js"></script>
+</body>
+</html>

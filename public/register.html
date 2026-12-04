@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | PKtrack</title>
+  <link rel="icon" href="/pokeball.png">
+  <link rel="stylesheet" href="/css/pktrack.css">
+</head>
+<body>
+  <div class="page-layout">
+
+    <header class="main-header">
+      <a href="/about.html" class="brand">
+        <img src="/pokeball.png" alt="" class="brand-icon">
+        PKtrack
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="/about.html">Home</a></li>
+          <li><a href="/pokedex.html">Pokédex</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li data-auth="in"><a href="/teams">Teams</a></li>
+          <li data-auth="in"><a href="/matches">Matches</a></li>
+          <li data-auth="in"><a href="/stats">Stats</a></li>
+          <li data-auth="in"><a href="/profile">Profile</a></li>
+          <li data-auth="out"><a href="/login.html">Login</a></li>
+          <li data-auth="out"><a href="/register.html" class="active" aria-current="page">Register</a></li>
+          <li data-auth="in"><a href="/logout">Logout</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <!-- Filled in by auth.js once we know who is logged in -->
+        <span class="user-badge" data-auth="in">Trainer <strong data-username></strong></span>
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span class="toggle-label" id="toggleLabel">Light</span>
+          <span class="toggle-track"><span class="toggle-knob"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main content area of the site that has registration form -->
+    <main class="auth-area">
+      <section class="auth-card">
+        <h1>Register</h1>
+        <p class="subtitle">Start tracking your battles</p>
+        <p class="flash" id="flash" role="alert"></p>
+
+        <!-- The form sends data to the /register route using POST -->
+        <form class="auth-form" action="/register" method="POST">
+          <div class="form-field">
+            <label for="username">Username</label>
+            <!-- pattern restricts to letters, numbers, and a few symbols -->
+            <input type="text" name="username" id="username"
+                   autocomplete="username" minlength="3" maxlength="50"
+                   pattern="[A-Za-z0-9_.\-]+" required>
+          </div>
+
+          <!-- Email field with validation for email format -->
+          <div class="form-field">
+            <label for="email">E-mail</label>
+            <input type="email" name="email" id="email"
+                   autocomplete="email" maxlength="100" required>
+          </div>
+
+          <!-- Password field with validation for minimum length -->
+          <div class="form-field">
+            <label for="password">Password</label>
+            <!-- minlength="8" matches the server-side validation -->
+            <input type="password" name="password" id="password"
+                   autocomplete="new-password" minlength="8" maxlength="200" required>
+          </div>
+
+          <button type="submit" class="btn-primary">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="/login.html">Login here</a></p>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <p class="connect-label">Connect with us</p>
+      <div class="social-links">
+        <a href="https://x.com/AsianPlant" target="_blank" rel="noopener noreferrer">Twitter</a>
+        <a href="https://github.com/Yu-Bui" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+      <p class="copyright">Pokémon data from <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokeAPI</a> &middot; &copy; 2026 PKtrack. All rights reserved.</p>
+    </footer>
+
+  </div>
+  <script src="/js/theme.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/forms.js"></script>
+</body>
+</html>

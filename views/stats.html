@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stats | PKtrack</title>
+  <link rel="icon" href="/pokeball.png">
+  <link rel="stylesheet" href="/css/pktrack.css">
+</head>
+<body class="logged-in">
+  <div class="page-layout">
+
+    <header class="main-header">
+      <a href="/about.html" class="brand">
+        <img src="/pokeball.png" alt="" class="brand-icon">
+        PKtrack
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="/about.html">Home</a></li>
+          <li><a href="/pokedex.html">Pokédex</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li data-auth="in"><a href="/teams">Teams</a></li>
+          <li data-auth="in"><a href="/matches">Matches</a></li>
+          <li data-auth="in"><a href="/stats" class="active" aria-current="page">Stats</a></li>
+          <li data-auth="in"><a href="/profile">Profile</a></li>
+          <li data-auth="out"><a href="/login.html">Login</a></li>
+          <li data-auth="out"><a href="/register.html">Register</a></li>
+          <li data-auth="in"><a href="/logout">Logout</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <!-- Filled in by auth.js once we know who is logged in -->
+        <span class="user-badge" data-auth="in">Trainer <strong data-username></strong></span>
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span class="toggle-label" id="toggleLabel">Light</span>
+          <span class="toggle-track"><span class="toggle-knob"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-title">
+        <h1>Your Stats</h1>
+        <p class="subtitle">How <span data-username></span> is doing this season</p>
+      </div>
+
+      <p class="status-text" id="statsStatus">Loading…</p>
+
+      <div id="statsBody" class="page-content" hidden>
+        <div class="tiles" id="tiles"></div>
+
+        <div class="stats-grid">
+          <section class="panel">
+            <h2>Most played Pokémon</h2>
+            <ul class="bar-list" id="mostPlayed"></ul>
+          </section>
+          <section class="panel">
+            <h2>Recent matches</h2>
+            <ul class="match-list" id="recentMatches"></ul>
+            <p style="margin-bottom:0"><a href="/matches" class="muted">See all matches →</a></p>
+          </section>
+          <section class="panel">
+            <h2>Team records</h2>
+            <ul class="bar-list" id="teamRecords"></ul>
+          </section>
+          <section class="panel">
+            <h2>Most used items</h2>
+            <ul class="bar-list" id="topItems"></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="main-footer">
+      <p class="connect-label">Connect with us</p>
+      <div class="social-links">
+        <a href="https://x.com/AsianPlant" target="_blank" rel="noopener noreferrer">Twitter</a>
+        <a href="https://github.com/Yu-Bui" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+      <p class="copyright">Pokémon data from <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokeAPI</a> &middot; &copy; 2026 PKtrack. All rights reserved.</p>
+    </footer>
+
+  </div>
+  <script src="/js/theme.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/pkdata.js"></script>
+  <script src="/js/stats.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Header or site -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | PKtrack</title>
+  <link rel="icon" href="/pokeball.png">
+  <link rel="stylesheet" href="/css/pktrack.css">
+</head>
+
+<!-- Body of the site when user first loads in site -->
+<body>
+  <div class="page-layout">
+
+    <header class="main-header">
+      <a href="/about.html" class="brand">
+        <img src="/pokeball.png" alt="" class="brand-icon">
+        PKtrack
+      </a>
+
+      <!-- Navigation bar for site -->
+      <nav class="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="/about.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="/pokedex.html">Pokédex</a></li>
+          <li><a href="/forum.html">Forum</a></li>
+          <li data-auth="in"><a href="/teams">Teams</a></li>
+          <li data-auth="in"><a href="/matches">Matches</a></li>
+          <li data-auth="in"><a href="/stats">Stats</a></li>
+          <li data-auth="in"><a href="/profile">Profile</a></li>
+          <li data-auth="out"><a href="/login.html">Login</a></li>
+          <li data-auth="out"><a href="/register.html">Register</a></li>
+          <li data-auth="in"><a href="/logout">Logout</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <!-- Filled in by auth.js once we know who is logged in -->
+        <span class="user-badge" data-auth="in">Trainer <strong data-username></strong></span>
+        <button class="theme-toggle" id="themeToggle" type="button">
+          <span class="toggle-label" id="toggleLabel">Light</span>
+          <span class="toggle-track"><span class="toggle-knob"></span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="hero">
+        <img src="/pokeball.png" alt="">
+        <div>
+          <h1>Track every battle. Know your win rate.</h1>
+          <p>PKtrack is a battle log for Pokémon Champions players. Build teams with full sets, record your matches, see which Pokémon carry you, and share your best teams on the forum.</p>
+          <div class="btn-row">
+            <a href="/register.html" class="btn-primary" data-auth="out">Start tracking — it's free</a>
+            <a href="/matches" class="btn-primary" data-auth="in">Log a match</a>
+            <a href="/forum.html" class="btn-secondary">Browse shared teams</a>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- Sub content area of the site that has information about the site and what it's for -->
+      <div class="content-area">
+        <section class="about-content">
+          <h2>Our Story</h2>
+          <p>
+            As passionate Pokémon Champions players ourselves, we noticed
+            a gap in the game's user experience.
+          </p>
+          <p>
+            We found ourselves asking: "What's my current win rate this season?"
+          </p>
+
+          <h2>Our Mission</h2>
+          <p>
+            Our mission is to give players quality of life features: a quick way
+            to log matches and clear stats about how you're really doing.
+          </p>
+        </section>
+
+        <!-- Shows user what the site tracks -->
+        <aside class="tracker-section">
+          <h2>Statistics We Track</h2>
+          <ul class="tracker-list">
+            <li>Win rate</li>
+            <li>Most played Pokémon</li>
+            <li>Recent matches</li>
+            <li>Win / loss streaks</li>
+            <li>Record with each team</li>
+            <li>Most used held items</li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer of the site that has links to socials -->
+    <footer class="main-footer">
+      <p class="connect-label">Connect with us</p>
+      <div class="social-links">
+        <a href="https://x.com/AsianPlant" target="_blank" rel="noopener noreferrer">Twitter</a>
+        <a href="https://github.com/Yu-Bui" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+      <p class="copyright">Pokémon data from <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokeAPI</a> &middot; &copy; 2026 PKtrack. All rights reserved.</p>
+    </footer>
+
+  </div>
+  <script src="/js/theme.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
